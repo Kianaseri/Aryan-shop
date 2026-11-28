@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./Products.css";
+import ProductCard from "../productCard/ProductCard";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -28,7 +29,7 @@ function Products() {
     }
     fetchProducts();
   }, []);
-  console.log("Products component rendered aslkjslj test");
+
   return (
     <div className="products">
       <h2>محصولات فروشگاه</h2>
@@ -42,9 +43,8 @@ function Products() {
       ) : (
         <ul>
           {products.map((product) => (
-            <li className="product" key={product.id}>
-              <h3>{product.name}</h3>
-              <p>قیمت: {Number(product.price).toLocaleString("fa-IR")} تومان</p>
+            <li key={product.id}>
+              <ProductCard  product={product} />
             </li>
           ))}
         </ul>
