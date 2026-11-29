@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import "./Products.css";
 import ProductCard from "../productCard/ProductCard";
+import { API_URL } from "../../config/constants";
 
-const API_URL = import.meta.env.VITE_API_URL;
+
 
 function Products() {
   const [products, setProducts] = useState([]);
