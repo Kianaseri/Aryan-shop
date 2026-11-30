@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import "./ProductDetail.css";
 import { API_URL } from "../../config/constants";
 import { useEffect, useState } from "react";
+import ProductInfo from "../../components/productInfo/ProductInfo";
 
 function ProductDetail() {
   const { slug } = useParams();
@@ -50,12 +51,7 @@ function ProductDetail() {
       ) : error ? (
         <p>{error}</p>
       ) : (
-        <div>
-          <h1>Product Detail</h1>
-          <p>{slug}</p>
-          <h3>{productDetail.name}</h3>
-          <p>{productDetail.price}</p>
-        </div>
+        <ProductInfo product={productDetail} />
       )}
     </div>
   );

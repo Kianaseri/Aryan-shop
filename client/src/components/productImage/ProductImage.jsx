@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { API_URL } from "../config/constants";
+import { API_URL } from "../../config/constants";
+import "./ProductImage.css";
 
 const PLACEHOLDER = "/placeholder.svg";
 function ProductImage(props) {
@@ -10,14 +11,13 @@ function ProductImage(props) {
       ? `${API_URL}/uploads/${product.image}`
       : PLACEHOLDER;
   return (
-    <div>
-      <img
-        src={imageSrc}
-        alt={product.name}
-        loading="lazy"
-        onError={() => setImageFailed(true)}
-      />
-    </div>
+    <img
+      className="product-image__image"
+      src={imageSrc}
+      alt={product.name}
+      loading="lazy"
+      onError={() => setImageFailed(true)}
+    />
   );
 }
 

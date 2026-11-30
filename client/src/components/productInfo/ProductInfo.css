@@ -7,20 +7,15 @@
   padding: 5px;
   box-shadow: 5px 10px #88888849;
 }
-.product-info img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
 .info-container {
   display: flex;
   flex-direction: column;
 }
-.product-name {
+.product-name__info {
   font-size: 25px;
   font-weight: 600;
 }
-.product-price {
+.product-price__info {
   font-size: 30px;
   font-weight: 900;
 }
