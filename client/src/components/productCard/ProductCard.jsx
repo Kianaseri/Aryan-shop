@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./ProductCard.css";
 import { API_URL } from "../../config/constants";
+import { Link } from "react-router-dom";
 
 const PLACEHOLDER = "/placeholder.svg";
 
@@ -12,19 +13,20 @@ function ProductCard(props) {
       ? `${API_URL}/uploads/${product.image}`
       : PLACEHOLDER;
   return (
-    <article className="product-card">
-      <img
-        src={imageSrc}
-        alt={product.name}
-        loading="lazy"
-        onError={() => setImageFailed(true)}
-
-      />
-      <h3 className="product-name">{product.name}</h3>
-      <p className="product-price">
-        {Number(product.price).toLocaleString("fa-IR")} تومان
-      </p>
-    </article>
+    <Link to={`/products/${product.slug}`}>
+      <article className="product-card">
+        <img
+          src={imageSrc}
+          alt={product.name}
+          loading="lazy"
+          onError={() => setImageFailed(true)}
+        />
+        <h3 className="product-name">{product.name}</h3>
+        <p className="product-price">
+          {Number(product.price).toLocaleString("fa-IR")} تومان
+        </p>
+      </article>
+    </Link>
   );
 }
 
