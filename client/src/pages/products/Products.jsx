@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import "./Products.css";
-import ProductCard from "../productCard/ProductCard";
+import ProductCard from "../../components/productCard/ProductCard";
 import { API_URL } from "../../config/constants";
-
-
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -45,7 +43,7 @@ function Products() {
         <ul>
           {products.map((product) => (
             <li key={product.id}>
-              <ProductCard  product={product} />
+              <ProductCard product={product} />
             </li>
           ))}
         </ul>

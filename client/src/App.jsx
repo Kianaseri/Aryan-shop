@@ -1,7 +1,7 @@
 import "./App.css";
 import { Route, Routes } from "react-router-dom";
-import Products from "./components/pages/products/Products";
-import ProductDetail from "./components/pages/productDetail/ProductDetail";
+import Products from "./pages/products/Products";
+import ProductDetail from "./pages/productDetail/ProductDetail";
 
 function App() {
   return (
