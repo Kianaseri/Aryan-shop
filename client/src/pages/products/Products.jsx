@@ -31,7 +31,7 @@ function Products() {
 
   return (
     <div className="products">
-      <h2>محصولات فروشگاه</h2>
+      <h1>محصولات فروشگاه</h1>
 
       {loading ? (
         <p>در حال بارگذاری...</p>

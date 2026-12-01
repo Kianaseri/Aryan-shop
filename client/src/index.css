@@ -1,0 +1,22 @@
+:root {
+  /* Colors */
+  --color-bg: #3b5b1a;
+  --color-surface: #e2e6b1;
+  --color-text-on-bg: #f5f2e3;
+  --color-text-on-surface: #214001;
+  --color-text-strong: #0d0d0d;
+
+  /* Shadows */
+  --shadow-sm:
+    rgba(33, 64, 1, 0.12) 0px 2px 4px, rgba(33, 64, 1, 0.1) 0px 7px 13px -3px,
+    rgba(33, 64, 1, 0.06) 0px -3px 0px inset;
+  --shadow-md:
+    rgba(33, 64, 1, 0.18) 0px 3px 6px, rgba(33, 64, 1, 0.15) 0px 10px 18px -3px,
+    rgba(33, 64, 1, 0.08) 0px -3px 0px inset;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-on-bg);
+}

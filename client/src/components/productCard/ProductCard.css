@@ -4,11 +4,12 @@
   flex: 1;
   width: 100%;
   box-sizing: border-box;
-  background-color: #f3f0e5;
+  background-color:var(--color-surface);
   border-radius: 8px;
   overflow: hidden;
   padding: 10px;
   transition: transform 0.3s ease;
+  box-shadow: var(--shadow-sm)
 }
 .product-card:hover {
   transform: translateY(-5px);
@@ -21,13 +22,13 @@
   text-decoration: none;
 }
 .product-name {
-  color: #38432d;
+  color: var(--color-text-on-surface);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.8;
 }
 .product-price {
-  color: #606b3d;
+  color: var(--color-text-strong);
   font-size: 15px;
   font-weight: 700;
   margin: 0;

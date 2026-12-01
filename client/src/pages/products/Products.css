@@ -4,9 +4,9 @@
   margin: 0 auto;
   padding: 40px 16px;
   box-sizing: border-box;
+  
 }
-.products h2 {
-  color: #38432d;
+.products h1 {
   font-size: 28px;
   font-weight: 700;
   margin-bottom: 38px;
@@ -19,6 +19,7 @@
   padding: 0;
   margin: 0;
   list-style: none;
+  
 }
 .products li {
   min-width: 0;
