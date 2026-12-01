@@ -1,4 +1,6 @@
 :root {
+  /*fonts*/
+  --font-base: "vazirmatn", Tahoma, sans-serif;
   /* Colors */
   --color-bg: #3b5b1a;
   --color-surface: #e2e6b1;
@@ -19,4 +21,5 @@ body {
   margin: 0;
   background-color: var(--color-bg);
   color: var(--color-text-on-bg);
+  font-family: var(--font-base);
 }
