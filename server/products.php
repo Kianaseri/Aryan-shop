@@ -1,15 +1,34 @@
 <?php
+
 require __DIR__ . '/cors.php';
 require __DIR__ . '/db.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
-$stmt = $pdo->query(
-    'SELECT id, category_id, name, slug, description, price, stock, image, created_at
-     FROM products
-     ORDER BY created_at DESC'
-);
+$sortOptions = [
+    'newest' => 'p.created_at DESC, p.id DESC',
+    'price_asc' => 'p.price ASC, p.id ASC',
+    'price_desc' => 'p.price DESC, p.id DESC',
+];
 
-$products = $stmt->fetchAll();
+$sort = $_GET['sort'] ?? 'newest';
+$orderBy = $sortOptions[$sort] ?? $sortOptions['newest'];
 
-echo json_encode($products, JSON_UNESCAPED_UNICODE);
+$sql = 'SELECT p.id, p.category_id, p.name, p.slug, p.description,
+               p.price, p.stock, p.image, p.created_at
+        FROM products p';
+$params = [];
+
+$category = $_GET['category'] ?? '';
+if ($category !== '') {
+    $sql .= ' JOIN categories c ON c.id = p.category_id
+              WHERE c.slug = :category';
+    $params['category'] = $category;
+}
+
+$sql .= ' ORDER BY ' . $orderBy;
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+
+echo json_encode($stmt->fetchAll(), JSON_UNESCAPED_UNICODE);
