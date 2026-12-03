@@ -7,6 +7,9 @@
   --color-text-on-bg: #f5f2e3;
   --color-text-on-surface: #214001;
   --color-text-strong: #0d0d0d;
+  --color-border: #e5e7eb;
+  --color-hover-little: #106604;
+  --color-active-link:#035543;
 
   /* Shadows */
   --shadow-sm:
