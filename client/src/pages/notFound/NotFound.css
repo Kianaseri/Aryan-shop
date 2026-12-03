@@ -1,0 +1,151 @@
+
+
+.not-found {
+  --not-found-circle-bg: color-mix(
+    in srgb,
+    var(--color-accent) 12%,
+    var(--color-surface)
+  );
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+}
+
+
+
+.not-found-content {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+
+
+.not-found-illustration {
+  position: relative;
+  width: 45%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.illustration-circle {
+  position: absolute;
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  background-color: var(--not-found-circle-bg);
+}
+
+.shopping-bag {
+  position: relative;
+  font-size: 180px;
+  z-index: 1;
+}
+
+
+
+.not-found-text {
+  flex: 1;
+  text-align: center;
+}
+
+.not-found-text h1 {
+  margin: 0;
+  font-size: 120px;
+  font-weight: 900;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+
+.not-found-text h2 {
+  margin: 16px 0;
+  font-size: 24px;
+  color: var(--color-text-on-surface);
+}
+
+.not-found-text p {
+  margin-bottom: 28px;
+  font-size: 15px;
+  line-height: 2;
+  color: var(--color-text-on-surface);
+}
+
+
+.back-home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  text-decoration: none;
+  font-size: 14px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.back-home-button:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-3px);
+}
+
+.back-home-button:focus-visible {
+  outline: 3px solid var(--color-text-on-surface);
+  outline-offset: 3px;
+}
+
+.back-home-button span {
+  font-size: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-home-button {
+    transition: none;
+  }
+
+  .back-home-button:hover {
+    transform: none;
+  }
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .not-found-content {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .not-found-illustration {
+    width: 70%;
+  }
+
+  .shopping-bag {
+    font-size: 120px;
+  }
+
+  .not-found-text h1 {
+    font-size: 90px;
+  }
+
+  .not-found-text h2 {
+    font-size: 20px;
+  }
+
+  .not-found-text p {
+    font-size: 14px;
+  }
+}
