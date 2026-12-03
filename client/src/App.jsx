@@ -6,6 +6,7 @@ import MainLayout from "./layouts/mainLayout/MainLayout";
 import Home from "./pages/home/Home";
 import About from "./pages/about/About";
 import Contact from "./pages/contact/Contact";
+import NotFound from "./pages/notFound/NotFound";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
       </Route>
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
