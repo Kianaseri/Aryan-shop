@@ -1,0 +1,30 @@
+.cart-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-on-surface);
+  text-decoration: none;
+}
+.cart-icon {
+  font-size: 19px;
+}
+.cart-count {
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--color-hover-little);
+  color: var(--color-text-on-bg);
+  font-size: 11px;
+}
