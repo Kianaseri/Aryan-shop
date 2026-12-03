@@ -15,5 +15,5 @@
 }
 
 .account-button:hover {
-  color: var(--color-hover-little);
+  color: var(--color-accent-hover);
 }

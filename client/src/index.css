@@ -1,20 +1,26 @@
 :root {
-  /*fonts*/
-  --font-base: "vazirmatn", Tahoma, sans-serif;
-  /* Colors */
+  /* Fonts */
+  --font-base: "Vazirmatn", Tahoma, sans-serif;
+
+  /* Base colors */
   --color-bg: #3b5b1a;
   --color-surface: #e2e6b1;
   --color-text-on-bg: #f5f2e3;
   --color-text-on-surface: #214001;
   --color-text-strong: #0d0d0d;
   --color-border: #e5e7eb;
-  --color-hover-little: #106604;
-  --color-active-link:#035543;
+
+  /* Accent colors (buttons, highlights, active states) */
+  --color-accent: #106604;
+  --color-accent-hover: #0a4a03;
+  --color-text-on-accent: #ffffff;
+  --color-active-link: #035543;
 
   /* Shadows */
   --shadow-sm:
     rgba(33, 64, 1, 0.12) 0px 2px 4px, rgba(33, 64, 1, 0.1) 0px 7px 13px -3px,
     rgba(33, 64, 1, 0.06) 0px -3px 0px inset;
+
   --shadow-md:
     rgba(33, 64, 1, 0.18) 0px 3px 6px, rgba(33, 64, 1, 0.15) 0px 10px 18px -3px,
     rgba(33, 64, 1, 0.08) 0px -3px 0px inset;
@@ -25,4 +31,15 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text-on-bg);
   font-family: var(--font-base);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }

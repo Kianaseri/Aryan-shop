@@ -31,7 +31,7 @@
   transition: color 0.2s ease;
 }
 .header-nav a:hover {
-  color: var(--color-hover-little);
+  color: var(--color-accent-hover);
 }
 .header-nav a.active {
   color: var(--color-active-link);

@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background-color: var(--color-hover-little);
+  background-color: var(--color-accent-hover);
   color: var(--color-text-on-bg);
   font-size: 11px;
 }
