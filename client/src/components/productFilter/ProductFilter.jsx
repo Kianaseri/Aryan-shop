@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { API_URL } from "../../config/constants";
+import useCategories from "../../hooks/useCategories";
 import "./ProductFilter.css";
 
 const SORT_OPTIONS = [
@@ -11,33 +10,10 @@ const SORT_OPTIONS = [
 
 function ProductFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [categories, setCategories] = useState([]);
+  const { categories } = useCategories();
 
   const activeCategory = searchParams.get("category") || "";
   const activeSort = searchParams.get("sort") || "newest";
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function fetchCategories() {
-      try {
-        const response = await fetch(`${API_URL}/categories.php`, {
-          signal: controller.signal,
-        });
-        if (!response.ok) {
-          throw new Error(`HTTP error: ${response.status}`);
-        }
-        setCategories(await response.json());
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          console.error(err);
-        }
-      }
-    }
-
-    fetchCategories();
-    return () => controller.abort();
-  }, []);
 
   function buildSearch(category) {
     const params = new URLSearchParams(searchParams);
