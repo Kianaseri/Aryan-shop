@@ -27,7 +27,10 @@ if ($category !== '') {
 }
 
 $sql .= ' ORDER BY ' . $orderBy;
-
+$limit = (int) ($_GET['limit'] ?? 0);
+if ($limit > 0) {
+    $sql .= ' LIMIT ' . min($limit, 50);
+}
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 
