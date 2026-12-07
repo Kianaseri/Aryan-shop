@@ -14,24 +14,49 @@ $sortOptions = [
 $sort = $_GET['sort'] ?? 'newest';
 $orderBy = $sortOptions[$sort] ?? $sortOptions['newest'];
 
-$sql = 'SELECT p.id, p.category_id, p.name, p.slug, p.description,
-               p.price, p.stock, p.image, p.created_at
-        FROM products p';
+$where = [];
 $params = [];
 
 $category = $_GET['category'] ?? '';
 if ($category !== '') {
-    $sql .= ' JOIN categories c ON c.id = p.category_id
-              WHERE c.slug = :category';
+    $where[] = 'c.slug = :category';
     $params['category'] = $category;
 }
 
-$sql .= ' ORDER BY ' . $orderBy;
-$limit = (int) ($_GET['limit'] ?? 0);
-if ($limit > 0) {
-    $sql .= ' LIMIT ' . min($limit, 50);
+$q = trim($_GET['q'] ?? '');
+if ($q !== '') {
+    $where[] = '(p.name LIKE :q1 OR p.description LIKE :q2)';
+    $like = '%' . addcslashes($q, '%_\\') . '%';
+    $params['q1'] = $like;
+    $params['q2'] = $like;
 }
+
+$fromSql = ' FROM products p JOIN categories c ON c.id = p.category_id';
+$whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+
+$countStmt = $pdo->prepare('SELECT COUNT(*)' . $fromSql . $whereSql);
+$countStmt->execute($params);
+$total = (int) $countStmt->fetchColumn();
+
+$limit = (int) ($_GET['limit'] ?? 0);
+$perPage = $limit > 0 ? min($limit, 50) : 12;
+$totalPages = max(1, (int) ceil($total / $perPage));
+$page = min(max(1, (int) ($_GET['page'] ?? 1)), $totalPages);
+$offset = ($page - 1) * $perPage;
+
+$sql = 'SELECT p.id, p.category_id, p.name, p.slug, p.description,
+               p.price, p.stock, p.image, p.created_at'
+    . $fromSql . $whereSql
+    . ' ORDER BY ' . $orderBy
+    . ' LIMIT ' . $perPage . ' OFFSET ' . $offset;
+
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 
-echo json_encode($stmt->fetchAll(), JSON_UNESCAPED_UNICODE);
+echo json_encode([
+    'items' => $stmt->fetchAll(),
+    'total' => $total,
+    'page' => $page,
+    'perPage' => $perPage,
+    'totalPages' => $totalPages,
+], JSON_UNESCAPED_UNICODE);
