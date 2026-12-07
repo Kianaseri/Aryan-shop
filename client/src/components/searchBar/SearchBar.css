@@ -1,29 +1,46 @@
 .search-bar {
   display: flex;
   align-items: center;
-  width: 280px;
+  box-sizing: border-box;
+  width: 100%;
   height: 42px;
   border: 1px solid var(--color-border);
   border-radius: 8px;
   overflow: hidden;
   background-color: var(--color-surface);
 }
+
+.search-bar:focus-within {
+  outline: 3px solid var(--color-text-on-surface);
+  outline-offset: 2px;
+}
+
 .search-bar input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   height: 100%;
   padding: 0 12px;
   border: none;
   outline: none;
   background: transparent;
   color: var(--color-text-on-surface);
-  font-family: var(--font-base);
-  font-size: 13px;
+  font-size: 16px;
 }
+
 .search-bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 100%;
   padding: 0 12px;
   border: none;
   background: transparent;
+  color: var(--color-text-on-surface);
   cursor: pointer;
-  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  .search-bar input {
+    font-size: 14px;
+  }
 }
