@@ -13,15 +13,25 @@
 
 .category-tiles__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
+.category-tiles__list li {
+  min-width: 0;
+  display: flex;
+}
+
+.category-tiles__list li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .category-tiles__link {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   min-height: 96px;
@@ -44,6 +54,16 @@
 .category-tiles__link:focus-visible {
   outline: 3px solid var(--color-text-on-bg);
   outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .category-tiles__list {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .category-tiles__list li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
