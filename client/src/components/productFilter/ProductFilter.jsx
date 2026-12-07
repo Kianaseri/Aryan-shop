@@ -22,12 +22,14 @@ function ProductFilter() {
     } else {
       params.delete("category");
     }
+    params.delete("page");
     return params.toString();
   }
 
   function handleSortChange(event) {
     const params = new URLSearchParams(searchParams);
     params.set("sort", event.target.value);
+    params.delete("page");
     setSearchParams(params);
   }
 
