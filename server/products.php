@@ -45,7 +45,10 @@ $page = min(max(1, (int) ($_GET['page'] ?? 1)), $totalPages);
 $offset = ($page - 1) * $perPage;
 
 $sql = 'SELECT p.id, p.category_id, p.name, p.slug, p.description,
-               p.price, p.stock, p.image, p.created_at'
+               p.price, p.image, p.created_at,
+               (SELECT COALESCE(SUM(v.stock), 0)
+                FROM product_variants v
+                WHERE v.product_id = p.id) AS stock'
     . $fromSql . $whereSql
     . ' ORDER BY ' . $orderBy
     . ' LIMIT ' . $perPage . ' OFFSET ' . $offset;
