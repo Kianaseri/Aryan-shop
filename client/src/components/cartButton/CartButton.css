@@ -3,28 +3,40 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--color-border);
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
-  color: var(--color-text-on-surface);
+  color: inherit;
   text-decoration: none;
 }
-.cart-icon {
-  font-size: 19px;
+
+.cart-button:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--color-text-on-surface) 10%,
+    transparent
+  );
 }
-.cart-count {
+
+.cart-button:focus-visible {
+  outline: 3px solid var(--color-text-on-surface);
+  outline-offset: 2px;
+}
+
+.cart-button__badge {
   position: absolute;
-  right: -7px;
-  top: -7px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
+  top: 2px;
+  inset-inline-end: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background-color: var(--color-accent-hover);
-  color: var(--color-text-on-bg);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
   font-size: 11px;
+  font-weight: 700;
 }
