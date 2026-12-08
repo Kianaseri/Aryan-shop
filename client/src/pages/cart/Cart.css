@@ -1,0 +1,153 @@
+.cart {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+
+.cart__title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  text-align: center;
+}
+
+.cart__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.cart__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cart__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.cart-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  color: var(--color-text-on-surface);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.cart-summary__title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.cart-summary__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cart-summary__row dt,
+.cart-summary__row dd {
+  margin: 0;
+}
+
+.cart-summary__row--total {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.cart-summary__note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.cart__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cart__button:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.cart__button:disabled {
+  background-color: color-mix(
+    in srgb,
+    var(--color-text-on-surface) 20%,
+    var(--color-surface)
+  );
+  color: var(--color-text-on-surface);
+  cursor: not-allowed;
+}
+
+.cart__button--secondary {
+  border: 2px solid currentColor;
+  background-color: transparent;
+  color: inherit;
+}
+
+.cart__button--secondary:hover:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--color-text-on-surface) 10%,
+    transparent
+  );
+}
+
+.cart__button--light {
+  background-color: var(--color-surface);
+  color: var(--color-text-on-surface);
+}
+
+.cart__button:focus-visible {
+  outline: 3px solid var(--color-text-on-surface);
+  outline-offset: 3px;
+}
+
+.cart__button--light:focus-visible {
+  outline-color: var(--color-text-on-bg);
+}
+
+@media (min-width: 992px) {
+  .cart__layout {
+    grid-template-columns: 1fr 340px;
+  }
+
+  .cart-summary {
+    position: sticky;
+    top: 120px;
+  }
+}
