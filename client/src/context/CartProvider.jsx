@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CartContext } from "./CartContext.js";
+import { CartContext } from "./CartContext";
 
 const STORAGE_KEY = "aryan-shop-cart";
 
@@ -7,14 +7,16 @@ function loadCart() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     const parsed = saved ? JSON.parse(saved) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((item) => item?.variantId)
+      : [];
   } catch {
     return [];
   }
 }
 
-function getItemKey(product) {
-  return String(product.id);
+function getItemKey(variant) {
+  return String(variant.id);
 }
 
 function CartProvider({ children }) {
@@ -28,11 +30,11 @@ function CartProvider({ children }) {
     }
   }, [items]);
 
-  function addItem(product, quantity = 1) {
-    const stock = Number(product.stock);
+  function addItem(product, variant, quantity = 1) {
+    const stock = Number(variant.stock);
     if (stock < 1) return;
 
-    const key = getItemKey(product);
+    const key = getItemKey(variant);
 
     setItems((prev) => {
       const existing = prev.find((item) => item.key === key);
@@ -52,11 +54,15 @@ function CartProvider({ children }) {
         ...prev,
         {
           key,
+          variantId: variant.id,
           productId: product.id,
           slug: product.slug,
           name: product.name,
           price: Number(product.price),
           image: product.image,
+          size: variant.size,
+          colorName: variant.color_name,
+          colorHex: variant.color_hex,
           stock,
           quantity: Math.min(quantity, stock),
         },

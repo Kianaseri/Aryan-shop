@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import ProductImage from "../productImage/ProductImage";
+import { formatSize } from "../../utils/formatSize";
 import { formatPrice } from "../../utils/formatPrice";
 import "./CartItem.css";
 
@@ -21,6 +22,15 @@ function CartItem({ item, onUpdateQuantity, onRemove }) {
           {item.name}
         </Link>
         <p className="cart-item__price">{formatPrice(item.price)}</p>
+        <p className="cart-item__variant">
+          <span>سایز {formatSize(item.size)}</span>
+          <span
+            className="cart-item__swatch"
+            style={{ backgroundColor: item.colorHex }}
+            aria-hidden="true"
+          ></span>
+          <span>{item.colorName}</span>
+        </p>
         {atMax && <p className="cart-item__note">حداکثر موجودی</p>}
       </div>
 

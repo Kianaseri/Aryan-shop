@@ -2,15 +2,20 @@ import { useEffect, useState } from "react";
 import useCart from "../../hooks/useCart";
 import "./AddToCartButton.css";
 
-function AddToCartButton({ product }) {
+function AddToCartButton({ product, variant }) {
   const { items, addItem } = useCart();
   const [added, setAdded] = useState(false);
 
-  const stock = Number(product.stock);
-  const inCart =
-    items.find((item) => item.productId === product.id)?.quantity ?? 0;
-  const isOutOfStock = stock < 1;
-  const isMaxed = inCart >= stock;
+  const variantStock = variant ? Number(variant.stock) : 0;
+  const isOutOfStock = variant
+    ? variantStock < 1
+    : Number(product.stock) < 1;
+  const needsSelection = !variant && !isOutOfStock;
+  const inCart = variant
+    ? (items.find((item) => item.variantId === variant.id)?.quantity ?? 0)
+    : 0;
+  const isMaxed = Boolean(variant) && !isOutOfStock && inCart >= variantStock;
+  const isDisabled = isOutOfStock || needsSelection || isMaxed;
 
   useEffect(() => {
     if (!added) return;
@@ -19,7 +24,7 @@ function AddToCartButton({ product }) {
   }, [added]);
 
   function handleClick() {
-    addItem(product);
+    addItem(product, variant);
     setAdded(true);
   }
 
@@ -28,6 +33,8 @@ function AddToCartButton({ product }) {
     label = "ناموجود";
   } else if (added) {
     label = "به سبد اضافه شد";
+  } else if (needsSelection) {
+    label = "سایز و رنگ را انتخاب کنید";
   } else if (isMaxed) {
     label = "حداکثر موجودی در سبد شماست";
   }
@@ -37,7 +44,7 @@ function AddToCartButton({ product }) {
       type="button"
       className="add-to-cart"
       onClick={handleClick}
-      disabled={isOutOfStock || isMaxed}
+      disabled={isDisabled}
       aria-live="polite"
     >
       {label}

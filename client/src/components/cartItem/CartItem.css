@@ -116,6 +116,21 @@
   outline: 3px solid var(--color-text-on-surface);
   outline-offset: 2px;
 }
+.cart-item__variant {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.cart-item__swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-text-on-surface);
+  border-radius: 50%;
+}
 
 @media (min-width: 768px) {
   .cart-item {
