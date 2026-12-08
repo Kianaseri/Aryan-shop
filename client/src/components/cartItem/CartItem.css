@@ -1,0 +1,128 @@
+.cart-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px 16px;
+  padding: 16px;
+  background-color: var(--color-surface);
+  color: var(--color-text-on-surface);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-item__image {
+  width: 80px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cart-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cart-item__name {
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.7;
+  text-decoration: none;
+}
+
+.cart-item__name:hover {
+  text-decoration: underline;
+}
+
+.cart-item__price,
+.cart-item__note,
+.cart-item__total {
+  margin: 0;
+}
+
+.cart-item__price {
+  font-size: 14px;
+}
+
+.cart-item__note {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cart-item__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cart-item__quantity {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cart-item__step {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid var(--color-text-on-surface);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.cart-item__step:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.cart-item__step:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cart-item__count {
+  min-width: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cart-item__total {
+  font-weight: 900;
+}
+
+.cart-item__remove {
+  padding: 8px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cart-item__name:focus-visible,
+.cart-item__step:focus-visible,
+.cart-item__remove:focus-visible {
+  outline: 3px solid var(--color-text-on-surface);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .cart-item {
+    grid-template-columns: 96px 1fr;
+  }
+
+  .cart-item__image {
+    width: 96px;
+  }
+}
