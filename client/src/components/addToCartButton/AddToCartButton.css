@@ -1,0 +1,39 @@
+.add-to-cart {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-to-cart:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.add-to-cart:focus-visible {
+  outline: 3px solid var(--color-text-on-surface);
+  outline-offset: 3px;
+}
+
+.add-to-cart:disabled {
+  background-color: color-mix(
+    in srgb,
+    var(--color-text-on-surface) 20%,
+    var(--color-surface)
+  );
+  color: var(--color-text-on-surface);
+  cursor: not-allowed;
+}
+
+@media (min-width: 768px) {
+  .add-to-cart {
+    width: auto;
+    align-self: flex-start;
+  }
+}
