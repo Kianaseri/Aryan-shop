@@ -12,6 +12,9 @@ import Register from "./pages/register/Register";
 import Account from "./pages/account/Account";
 import ProtectedRoute from "./components/protectedRoute/ProtectedRoute";
 import NotFound from "./pages/notFound/NotFound";
+import Checkout from "./pages/checkout/Checkout";
+import OrderSuccess from "./pages/orderSuccess/OrderSuccess";
+import TrackOrder from "./pages/trackOrder/TrackOrder";
 
 function App() {
   return (
@@ -20,6 +23,9 @@ function App() {
         <Route path="/products" element={<Products />} />
         <Route path="/products/:slug" element={<ProductDetail />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order/success" element={<OrderSuccess />} />
+        <Route path="/track-order" element={<TrackOrder />} />
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />

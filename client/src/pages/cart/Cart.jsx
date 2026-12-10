@@ -63,9 +63,9 @@ function Cart() {
             قیمت‌ها و موجودی هنگام ثبت سفارش دوباره بررسی می‌شوند.
           </p>
 
-          <button type="button" className="cart__button" disabled>
-            ادامه و ثبت سفارش (به‌زودی)
-          </button>
+          <Link to="/checkout" className="cart__button">
+            ادامه و ثبت سفارش
+          </Link>
           <button
             type="button"
             className="cart__button cart__button--secondary"

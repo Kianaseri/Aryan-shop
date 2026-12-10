@@ -49,6 +49,7 @@ function Header() {
               خانه
             </NavLink>
             <NavLink to="/products">محصولات</NavLink>
+            <NavLink to="/track-order">پیگیری سفارش</NavLink>
             <NavLink to="/about">درباره ما</NavLink>
             <NavLink to="/contact">تماس با ما</NavLink>
           </nav>
