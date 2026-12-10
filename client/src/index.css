@@ -9,6 +9,7 @@
   --color-text-on-surface: #214001;
   --color-text-strong: #0d0d0d;
   --color-border: #e5e7eb;
+  --color-error: #9b1c1c;
 
   /* Accent colors (buttons, highlights, active states) */
   --color-accent: #106604;
