@@ -1,0 +1,44 @@
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field__label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-field__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid
+    color-mix(in srgb, var(--color-text-on-surface) 45%, transparent);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--color-surface) 40%, white);
+  color: var(--color-text-strong);
+  font-size: 16px;
+}
+
+.form-field__input:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.form-field__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.form-field__hint {
+  margin: 0;
+  font-size: 13px;
+}
+
+.form-field__error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 13px;
+  font-weight: 700;
+}
