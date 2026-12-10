@@ -1,20 +1,32 @@
 import "./FormField.css";
 
-function FormField({ id, label, error, hint, ...inputProps }) {
+function FormField({
+  id,
+  label,
+  error,
+  hint,
+  multiline = false,
+  ...inputProps
+}) {
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
   const describedBy =
     [hint && hintId, error && errorId].filter(Boolean).join(" ") || undefined;
+  const Control = multiline ? "textarea" : "input";
 
   return (
     <div className="form-field">
       <label htmlFor={id} className="form-field__label">
         {label}
       </label>
-      <input
+      <Control
         {...inputProps}
         id={id}
-        className="form-field__input"
+        className={
+          multiline
+            ? "form-field__input form-field__input--multiline"
+            : "form-field__input"
+        }
         aria-invalid={error ? "true" : undefined}
         aria-describedby={describedBy}
       />

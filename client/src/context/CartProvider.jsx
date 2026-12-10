@@ -85,6 +85,17 @@ function CartProvider({ children }) {
   function removeItem(key) {
     setItems((prev) => prev.filter((item) => item.key !== key));
   }
+  function syncStock(key, stock) {
+    setItems((prev) =>
+      prev
+        .map((item) =>
+          item.key === key
+            ? { ...item, stock, quantity: Math.min(item.quantity, stock) }
+            : item,
+        )
+        .filter((item) => item.quantity > 0),
+    );
+  }
 
   function clearCart() {
     setItems([]);
@@ -103,9 +114,9 @@ function CartProvider({ children }) {
     addItem,
     updateQuantity,
     removeItem,
+    syncStock,
     clearCart,
   };
-
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
