@@ -7,6 +7,10 @@ import Home from "./pages/home/Home";
 import About from "./pages/about/About";
 import Contact from "./pages/contact/Contact";
 import Cart from "./pages/cart/Cart";
+import Login from "./pages/login/Login";
+import Register from "./pages/register/Register";
+import Account from "./pages/account/Account";
+import ProtectedRoute from "./components/protectedRoute/ProtectedRoute";
 import NotFound from "./pages/notFound/NotFound";
 
 function App() {
@@ -19,6 +23,11 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/account" element={<Account />} />
+        </Route>
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
