@@ -59,3 +59,17 @@ function current_user(PDO $pdo): ?array
 
     return $user ?: null;
 }
+function require_admin(PDO $pdo): array
+{
+    $user = current_user($pdo);
+
+    if (!$user) {
+        json_response(['error' => 'unauthorized'], 401);
+    }
+
+    if ($user['role'] !== 'admin') {
+        json_response(['error' => 'forbidden'], 403);
+    }
+
+    return $user;
+}
