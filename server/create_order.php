@@ -87,7 +87,7 @@ try {
         "SELECT v.id, v.size, v.color_name, v.stock, p.name, p.price
          FROM product_variants v
          JOIN products p ON p.id = v.product_id
-         WHERE v.id IN ($placeholders)
+         WHERE v.id IN ($placeholders) AND p.is_active = 1
          ORDER BY v.id
          FOR UPDATE"
     );

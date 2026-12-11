@@ -14,7 +14,7 @@ $sortOptions = [
 $sort = $_GET['sort'] ?? 'newest';
 $orderBy = $sortOptions[$sort] ?? $sortOptions['newest'];
 
-$where = [];
+$where = ['p.is_active = 1'];
 $params = [];
 
 $category = $_GET['category'] ?? '';
