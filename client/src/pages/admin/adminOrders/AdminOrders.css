@@ -1,0 +1,151 @@
+.admin-orders__filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: end;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  color: var(--color-text-on-surface);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-orders__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-orders__label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-orders__select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid
+    color-mix(in srgb, var(--color-text-on-surface) 45%, transparent);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--color-surface) 40%, white);
+  color: var(--color-text-strong);
+  font-size: 16px;
+}
+
+.admin-orders__select:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.admin-orders__submit {
+  min-height: 46px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.admin-orders__submit:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.admin-orders__submit:focus-visible {
+  outline: 3px solid var(--color-text-on-surface);
+  outline-offset: 3px;
+}
+
+.admin-orders__count {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.admin-orders__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.admin-order-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  color: var(--color-text-on-surface);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.admin-order-card:hover {
+  transform: translateY(-2px);
+}
+
+.admin-order-card:focus-visible {
+  outline: 3px solid var(--color-text-on-bg);
+  outline-offset: 3px;
+}
+
+.admin-order-card p {
+  margin: 0;
+}
+
+.admin-order-card__main,
+.admin-order-card__side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-order-card__code {
+  font-weight: 900;
+}
+
+.admin-order-card__phone,
+.admin-order-card__date {
+  font-size: 13px;
+}
+
+.admin-order-card__status {
+  align-self: flex-start;
+  padding: 2px 12px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-order-card__total {
+  font-weight: 900;
+}
+
+@media (min-width: 768px) {
+  .admin-orders__filters {
+    grid-template-columns: 1fr 220px auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-order-card {
+    transition: none;
+  }
+
+  .admin-order-card:hover {
+    transform: none;
+  }
+}

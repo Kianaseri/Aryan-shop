@@ -1,20 +1,24 @@
 import "./App.css";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Products from "./pages/products/Products";
 import ProductDetail from "./pages/productDetail/ProductDetail";
 import MainLayout from "./layouts/mainLayout/MainLayout";
+import AdminLayout from "./layouts/adminLayout/AdminLayout";
 import Home from "./pages/home/Home";
 import About from "./pages/about/About";
 import Contact from "./pages/contact/Contact";
 import Cart from "./pages/cart/Cart";
-import Login from "./pages/login/Login";
-import Register from "./pages/register/Register";
-import Account from "./pages/account/Account";
-import ProtectedRoute from "./components/protectedRoute/ProtectedRoute";
-import NotFound from "./pages/notFound/NotFound";
 import Checkout from "./pages/checkout/Checkout";
 import OrderSuccess from "./pages/orderSuccess/OrderSuccess";
 import TrackOrder from "./pages/trackOrder/TrackOrder";
+import Login from "./pages/login/Login";
+import Register from "./pages/register/Register";
+import Account from "./pages/account/Account";
+import AdminOrders from "./pages/admin/adminOrders/AdminOrders";
+import AdminOrderDetail from "./pages/admin/adminOrderDetail/AdminOrderDetail";
+import ProtectedRoute from "./components/protectedRoute/ProtectedRoute";
+import AdminRoute from "./components/adminRoute/AdminRoute";
+import NotFound from "./pages/notFound/NotFound";
 
 function App() {
   return (
@@ -33,6 +37,13 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/account" element={<Account />} />
+        </Route>
+        <Route element={<AdminRoute />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Navigate to="orders" replace />} />
+            <Route path="orders" element={<AdminOrders />} />
+            <Route path="orders/:code" element={<AdminOrderDetail />} />
+          </Route>
         </Route>
       </Route>
       <Route path="*" element={<NotFound />} />
