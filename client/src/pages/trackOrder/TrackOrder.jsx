@@ -1,66 +1,10 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import FormField from "../../components/formField/FormField";
+import OrderDetails from "../../components/orderDetails/OrderDetails";
 import { apiRequest } from "../../utils/apiRequest";
-import { formatDate } from "../../utils/formatDate";
-import { formatPrice } from "../../utils/formatPrice";
-import { formatSize } from "../../utils/formatSize";
-import { getStatusLabel } from "../../utils/orderStatus";
 import "../auth/Auth.css";
 import "./TrackOrder.css";
-
-function OrderDetails({ order }) {
-  return (
-    <section className="order-details" aria-label="جزئیات سفارش">
-      <h2 className="order-details__title">
-        سفارش <span dir="ltr">{order.public_code}</span>
-      </h2>
-
-      <dl className="order-details__meta">
-        <div>
-          <dt>وضعیت</dt>
-          <dd>{getStatusLabel(order.status)}</dd>
-        </div>
-        <div>
-          <dt>تاریخ ثبت</dt>
-          <dd>{formatDate(order.created_at)}</dd>
-        </div>
-        <div>
-          <dt>تحویل‌گیرنده</dt>
-          <dd>{order.customer_name}</dd>
-        </div>
-        <div>
-          <dt>آدرس</dt>
-          <dd>
-            {order.province}، {order.city}، {order.address}
-          </dd>
-        </div>
-      </dl>
-
-      <ul className="order-details__items">
-        {order.items.map((item, index) => (
-          <li key={index} className="order-details__item">
-            <div>
-              <p className="order-details__name">{item.product_name}</p>
-              <p className="order-details__variant">
-                سایز {formatSize(item.size)} · {item.color_name} ·{" "}
-                {Number(item.quantity).toLocaleString("fa-IR")} عدد
-              </p>
-            </div>
-            <p className="order-details__price">
-              {formatPrice(item.unit_price * item.quantity)}
-            </p>
-          </li>
-        ))}
-      </ul>
-
-      <p className="order-details__total">
-        <span>جمع کل</span>
-        <span>{formatPrice(order.total)}</span>
-      </p>
-    </section>
-  );
-}
 
 function TrackOrder() {
   const [searchParams] = useSearchParams();
