@@ -10,8 +10,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $input = read_json();
 $fullName = trim((string) ($input['full_name'] ?? ''));
-$email = strtolower(trim((string) ($input['email'] ?? '')));
 $phone = normalize_digits(trim((string) ($input['phone'] ?? '')));
+$email = strtolower(trim((string) ($input['email'] ?? '')));
 $password = (string) ($input['password'] ?? '');
 
 $errors = [];
@@ -20,12 +20,12 @@ if (mb_strlen($fullName) < 3 || mb_strlen($fullName) > 100) {
     $errors['full_name'] = 'نام و نام خانوادگی باید بین ۳ تا ۱۰۰ حرف باشد';
 }
 
-if (strlen($email) > 190 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors['email'] = 'ایمیل معتبر نیست';
+if (!preg_match('/^09\d{9}$/D', $phone)) {
+    $errors['phone'] = 'شماره‌ی موبایل معتبر نیست (مثال: ۰۹۱۲۳۴۵۶۷۸۹)';
 }
 
-if ($phone !== '' && !preg_match('/^09\d{9}$/', $phone)) {
-    $errors['phone'] = 'شماره‌ی موبایل معتبر نیست';
+if ($email !== '' && (strlen($email) > 190 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+    $errors['email'] = 'ایمیل معتبر نیست';
 }
 
 if (strlen($password) < 8 || strlen($password) > 72) {
@@ -38,17 +38,24 @@ if ($errors) {
 
 try {
     $stmt = $pdo->prepare(
-        'INSERT INTO users (full_name, email, phone, password_hash)
-         VALUES (:full_name, :email, :phone, :password_hash)'
+        'INSERT INTO users (full_name, phone, email, password_hash)
+         VALUES (:full_name, :phone, :email, :password_hash)'
     );
     $stmt->execute([
         'full_name' => $fullName,
-        'email' => $email,
-        'phone' => $phone !== '' ? $phone : null,
+        'phone' => $phone,
+        'email' => $email !== '' ? $email : null,
         'password_hash' => password_hash($password, PASSWORD_DEFAULT),
     ]);
 } catch (PDOException $e) {
     if ($e->getCode() === '23000') {
+        preg_match("/for key '([^']+)'/", $e->getMessage(), $match);
+        $key = $match[1] ?? '';
+
+        if (str_contains($key, 'phone')) {
+            json_response(['errors' => ['phone' => 'این شماره‌ی موبایل قبلاً ثبت شده است']], 409);
+        }
+
         json_response(['errors' => ['email' => 'این ایمیل قبلاً ثبت شده است']], 409);
     }
 
