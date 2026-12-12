@@ -1,0 +1,126 @@
+.variants-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.variants-editor__legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.variants-editor__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.variants-editor__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+  padding: 12px;
+  border: 1px solid
+    color-mix(in srgb, var(--color-text-on-surface) 30%, transparent);
+  border-radius: 8px;
+}
+
+.variants-editor__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.variants-editor__label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.variants-editor__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid
+    color-mix(in srgb, var(--color-text-on-surface) 45%, transparent);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--color-surface) 40%, white);
+  color: var(--color-text-strong);
+  font-size: 16px;
+}
+
+.variants-editor__color {
+  width: 100%;
+  height: 42px;
+  padding: 2px;
+  border: 1px solid
+    color-mix(in srgb, var(--color-text-on-surface) 45%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.variants-editor__input:focus-visible,
+.variants-editor__color:focus-visible,
+.variants-editor__remove:focus-visible,
+.variants-editor__add:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.variants-editor__remove {
+  height: 42px;
+  border: 2px solid var(--color-error);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-error);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.variants-editor__remove:hover {
+  background-color: var(--color-error);
+  color: #fff;
+}
+
+.variants-editor__add {
+  align-self: flex-start;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.variants-editor__note {
+  margin: 0;
+  font-size: 13px;
+}
+
+.variants-editor__error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+@media (min-width: 768px) {
+  .variants-editor__row {
+    grid-template-columns: 1fr 1.4fr 72px 1fr auto;
+  }
+}
