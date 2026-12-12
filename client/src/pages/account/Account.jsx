@@ -22,13 +22,13 @@ function Account() {
             <dd>{user.full_name}</dd>
           </div>
           <div className="account__row">
-            <dt>ایمیل</dt>
-            <dd dir="ltr">{user.email}</dd>
+            <dt>موبایل</dt>
+            <dd dir="ltr">{user.phone}</dd>
           </div>
-          {user.phone && (
+          {user.email && (
             <div className="account__row">
-              <dt>موبایل</dt>
-              <dd dir="ltr">{user.phone}</dd>
+              <dt>ایمیل</dt>
+              <dd dir="ltr">{user.email}</dd>
             </div>
           )}
         </dl>

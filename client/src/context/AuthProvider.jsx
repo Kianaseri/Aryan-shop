@@ -55,8 +55,8 @@ function AuthProvider({ children }) {
     }
   }
 
-  function login(email, password) {
-    return submit("login.php", { email, password });
+  function login(phone, password) {
+    return submit("login.php", { phone, password });
   }
 
   function register(fields) {

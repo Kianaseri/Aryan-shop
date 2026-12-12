@@ -7,7 +7,7 @@ import "../auth/Auth.css";
 function Login() {
   const { user, loading, login } = useAuth();
   const location = useLocation();
-  const [fields, setFields] = useState({ email: "", password: "" });
+  const [fields, setFields] = useState({ phone: "", password: "" });
   const [formError, setFormError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -27,7 +27,7 @@ function Login() {
     setSubmitting(true);
     setFormError(null);
 
-    const result = await login(fields.email, fields.password);
+    const result = await login(fields.phone, fields.password);
 
     if (!result.ok) {
       setSubmitting(false);
@@ -42,13 +42,14 @@ function Login() {
 
         <form className="auth__form" onSubmit={handleSubmit} noValidate>
           <FormField
-            id="login-email"
-            name="email"
-            type="email"
-            label="ایمیل"
+            id="login-phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            label="شماره‌ی موبایل"
             dir="ltr"
-            autoComplete="email"
-            value={fields.email}
+            autoComplete="username"
+            value={fields.phone}
             onChange={handleChange}
           />
           <FormField

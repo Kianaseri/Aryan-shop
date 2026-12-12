@@ -8,8 +8,8 @@ function Register() {
   const { user, loading, register } = useAuth();
   const [fields, setFields] = useState({
     full_name: "",
-    email: "",
     phone: "",
+    email: "",
     password: "",
   });
   const [errors, setErrors] = useState({});
@@ -56,27 +56,28 @@ function Register() {
             error={errors.full_name}
           />
           <FormField
-            id="register-email"
-            name="email"
-            type="email"
-            label="ایمیل"
-            dir="ltr"
-            autoComplete="email"
-            value={fields.email}
-            onChange={handleChange}
-            error={errors.email}
-          />
-          <FormField
             id="register-phone"
             name="phone"
             type="tel"
             inputMode="tel"
-            label="شماره‌ی موبایل (اختیاری)"
+            label="شماره‌ی موبایل"
+            hint="مثال: ۰۹۱۲۳۴۵۶۷۸۹"
             dir="ltr"
             autoComplete="tel"
             value={fields.phone}
             onChange={handleChange}
             error={errors.phone}
+          />
+          <FormField
+            id="register-email"
+            name="email"
+            type="email"
+            label="ایمیل (اختیاری)"
+            dir="ltr"
+            autoComplete="email"
+            value={fields.email}
+            onChange={handleChange}
+            error={errors.email}
           />
           <FormField
             id="register-password"
