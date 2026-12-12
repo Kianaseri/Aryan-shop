@@ -10,6 +10,9 @@ function AdminLayout() {
         <NavLink to="/admin/orders" className="admin__link">
           سفارش‌ها
         </NavLink>
+        <NavLink to="/admin/products" className="admin__link">
+          محصولات
+        </NavLink>
       </nav>
 
       <Outlet />

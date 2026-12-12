@@ -16,6 +16,8 @@ import Register from "./pages/register/Register";
 import Account from "./pages/account/Account";
 import AdminOrders from "./pages/admin/adminOrders/AdminOrders";
 import AdminOrderDetail from "./pages/admin/adminOrderDetail/AdminOrderDetail";
+import AdminProducts from "./pages/admin/adminProducts/AdminProducts";
+import AdminProductForm from "./pages/admin/adminProductForm/AdminProductForm";
 import ProtectedRoute from "./components/protectedRoute/ProtectedRoute";
 import AdminRoute from "./components/adminRoute/AdminRoute";
 import NotFound from "./pages/notFound/NotFound";
@@ -43,6 +45,9 @@ function App() {
             <Route index element={<Navigate to="orders" replace />} />
             <Route path="orders" element={<AdminOrders />} />
             <Route path="orders/:code" element={<AdminOrderDetail />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="products/new" element={<AdminProductForm />} />
+            <Route path="products/:id" element={<AdminProductForm />} />
           </Route>
         </Route>
       </Route>
