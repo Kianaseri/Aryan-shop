@@ -13,6 +13,9 @@ function AdminLayout() {
         <NavLink to="/admin/products" className="admin__link">
           محصولات
         </NavLink>
+        <NavLink to="/admin/categories" className="admin__link">
+          دسته‌بندی‌ها
+        </NavLink>
       </nav>
 
       <Outlet />
