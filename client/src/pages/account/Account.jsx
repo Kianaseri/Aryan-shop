@@ -1,4 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import ChangePasswordForm from "../../components/changePasswordForm/ChangePasswordForm";
 import useAuth from "../../hooks/useAuth";
 import "./Account.css";
 
@@ -33,6 +34,17 @@ function Account() {
           )}
         </dl>
 
+        <div className="account__links">
+          <Link to="/account/orders" className="account__link">
+            سفارش‌های من
+          </Link>
+          {user.role === "admin" && (
+            <Link to="/admin" className="account__link">
+              پنل مدیریت
+            </Link>
+          )}
+        </div>
+
         <button
           type="button"
           className="account__logout"
@@ -42,9 +54,7 @@ function Account() {
         </button>
       </section>
 
-      <p className="account__note">
-        سفارش‌های شما بعد از ساخت بخش سفارش‌ها اینجا نمایش داده می‌شود.
-      </p>
+      <ChangePasswordForm />
     </div>
   );
 }

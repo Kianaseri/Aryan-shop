@@ -1,0 +1,110 @@
+.account-orders {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+
+.account-orders__title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  text-align: center;
+}
+
+.account-orders__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 0;
+  text-align: center;
+}
+
+.account-orders__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  color: var(--color-text-on-surface);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.account-orders__button:focus-visible,
+.account-order-card:focus-visible {
+  outline: 3px solid var(--color-text-on-bg);
+  outline-offset: 3px;
+}
+
+.account-orders__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.account-order-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  color: var(--color-text-on-surface);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.account-order-card:hover {
+  transform: translateY(-2px);
+}
+
+.account-order-card p {
+  margin: 0;
+}
+
+.account-order-card__main,
+.account-order-card__side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-order-card__code {
+  font-weight: 900;
+}
+
+.account-order-card__date {
+  font-size: 13px;
+}
+
+.account-order-card__status {
+  align-self: flex-start;
+  padding: 2px 12px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.account-order-card__total {
+  font-weight: 900;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-order-card {
+    transition: none;
+  }
+
+  .account-order-card:hover {
+    transform: none;
+  }
+}

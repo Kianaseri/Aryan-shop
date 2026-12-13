@@ -44,6 +44,33 @@
   overflow-wrap: anywhere;
 }
 
+.account__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.account__link:hover,
+.account__logout:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--color-text-on-surface) 10%,
+    transparent
+  );
+}
+
 .account__logout {
   min-height: 46px;
   border: 2px solid currentColor;
@@ -55,22 +82,8 @@
   cursor: pointer;
 }
 
-.account__logout:hover {
-  background-color: color-mix(
-    in srgb,
-    var(--color-text-on-surface) 10%,
-    transparent
-  );
-}
-
+.account__link:focus-visible,
 .account__logout:focus-visible {
   outline: 3px solid var(--color-text-on-surface);
   outline-offset: 3px;
-}
-
-.account__note {
-  margin: 20px 0 0;
-  font-size: 14px;
-  line-height: 1.9;
-  text-align: center;
 }

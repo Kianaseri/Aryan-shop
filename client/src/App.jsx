@@ -14,6 +14,8 @@ import TrackOrder from "./pages/trackOrder/TrackOrder";
 import Login from "./pages/login/Login";
 import Register from "./pages/register/Register";
 import Account from "./pages/account/Account";
+import AccountOrders from "./pages/accountOrders/AccountOrders";
+import AccountOrderDetail from "./pages/accountOrderDetail/AccountOrderDetail";
 import AdminOrders from "./pages/admin/adminOrders/AdminOrders";
 import AdminOrderDetail from "./pages/admin/adminOrderDetail/AdminOrderDetail";
 import AdminProducts from "./pages/admin/adminProducts/AdminProducts";
@@ -40,6 +42,11 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/account" element={<Account />} />
+          <Route path="/account/orders" element={<AccountOrders />} />
+          <Route
+            path="/account/orders/:code"
+            element={<AccountOrderDetail />}
+          />
         </Route>
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminLayout />}>

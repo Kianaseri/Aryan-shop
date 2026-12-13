@@ -1,0 +1,20 @@
+.account-order {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+
+.account-order__back {
+  align-self: flex-start;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.account-order__back:focus-visible {
+  outline: 3px solid var(--color-text-on-bg);
+  outline-offset: 3px;
+}
