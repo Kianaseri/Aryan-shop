@@ -20,10 +20,12 @@ if ($id < 1) {
 try {
     $pdo->beginTransaction();
 
-    $check = $pdo->prepare('SELECT id FROM categories WHERE id = :id FOR UPDATE');
+    $check = $pdo->prepare('SELECT id, image FROM categories WHERE id = :id FOR UPDATE');
     $check->execute(['id' => $id]);
 
-    if (!$check->fetch()) {
+    $category = $check->fetch();
+
+    if (!$category) {
         $pdo->rollBack();
         json_response(['error' => 'category not found'], 404);
     }
@@ -42,6 +44,13 @@ try {
     $deleteStmt->execute(['id' => $id]);
 
     $pdo->commit();
+
+    if (!empty($category['image']) && preg_match('/^[a-f0-9]{32}\\.jpg$/D', $category['image'])) {
+        $imagePath = __DIR__ . '/../uploads/' . $category['image'];
+        if (is_file($imagePath)) {
+            @unlink($imagePath);
+        }
+    }
 } catch (PDOException $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
