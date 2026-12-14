@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import FormField from "../../../components/formField/FormField";
+import { API_URL } from "../../../config/constants";
 import { apiRequest } from "../../../utils/apiRequest";
 import "./AdminCategories.css";
 
-const EMPTY_FIELDS = { name: "", slug: "" };
+const EMPTY_FIELDS = { name: "", slug: "", image: "" };
+const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 function AdminCategories() {
   const [categories, setCategories] = useState([]);
@@ -16,6 +19,8 @@ function AdminCategories() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [imageError, setImageError] = useState(null);
 
   const [confirmDeleteId, setConfirmDeleteId] = useState(0);
   const [deleteError, setDeleteError] = useState(null);
@@ -67,15 +72,70 @@ function AdminCategories() {
     setFields(EMPTY_FIELDS);
     setErrors({});
     setFormError(null);
+    setImageError(null);
   }
 
   function startEdit(category) {
     setEditingId(category.id);
-    setFields({ name: category.name, slug: category.slug });
+    setFields({
+      name: category.name,
+      slug: category.slug,
+      image: category.image || "",
+    });
     setErrors({});
     setFormError(null);
+    setImageError(null);
     setConfirmDeleteId(0);
     setDeleteError(null);
+  }
+
+  async function handleImageChange(event) {
+    const input = event.target;
+    const file = input.files?.[0];
+
+    if (!file) return;
+
+    setImageError(null);
+
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      setImageError("فرمت عکس باید JPG یا PNG یا WebP باشد.");
+      input.value = "";
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+      setImageError("حجم عکس باید کمتر از ۸ مگابایت باشد.");
+      input.value = "";
+      return;
+    }
+
+    setUploadingImage(true);
+
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+
+      const { ok, status, data } = await apiRequest("admin/upload_image.php", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (ok) {
+        setFields((prev) => ({ ...prev, image: data.filename }));
+      } else if (status === 413) {
+        setImageError("حجم یا ابعاد عکس زیاد است.");
+      } else if (status === 415) {
+        setImageError("این فایل یک عکس معتبر نیست.");
+      } else {
+        setImageError("آپلود عکس انجام نشد. دوباره تلاش کنید.");
+      }
+    } catch (err) {
+      console.error(err);
+      setImageError("ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.");
+    } finally {
+      input.value = "";
+      setUploadingImage(false);
+    }
   }
 
   async function handleSubmit(event) {
@@ -176,6 +236,41 @@ function AdminCategories() {
           onChange={handleChange}
           error={errors.slug}
         />
+        <div className="admin-categories__image-field">
+          <label htmlFor="category-image">تصویر دسته‌بندی</label>
+          {fields.image && (
+            <div className="admin-categories__image-preview">
+              <img
+                src={`${API_URL}/uploads/${fields.image}`}
+                alt="پیش‌نمایش تصویر دسته‌بندی"
+              />
+              <button
+                type="button"
+                onClick={() => setFields((prev) => ({ ...prev, image: "" }))}
+                disabled={uploadingImage}
+              >
+                حذف تصویر
+              </button>
+            </div>
+          )}
+          <input
+            id="category-image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleImageChange}
+            disabled={uploadingImage}
+          />
+          <small>
+            تصویر مربعی با سوژه در مرکز، نتیجه بهتری دارد. حداکثر حجم: ۸
+            مگابایت.
+          </small>
+          {uploadingImage && <p>در حال آپلود تصویر...</p>}
+          {imageError && (
+            <p className="admin-categories__image-error" role="alert">
+              {imageError}
+            </p>
+          )}
+        </div>
 
         {formError && (
           <p className="admin-categories__banner" role="alert">
@@ -187,9 +282,13 @@ function AdminCategories() {
           <button
             type="submit"
             className="admin-categories__submit"
-            disabled={submitting}
+            disabled={submitting || uploadingImage}
           >
-            {submitting ? "در حال ذخیره..." : "ذخیره"}
+            {uploadingImage
+              ? "در حال آپلود تصویر..."
+              : submitting
+                ? "در حال ذخیره..."
+                : "ذخیره"}
           </button>
           {editingId > 0 && (
             <button
@@ -223,6 +322,17 @@ function AdminCategories() {
 
             return (
               <li key={category.id} className="admin-category">
+                {category.image ? (
+                  <img
+                    className="admin-category__thumbnail"
+                    src={`${API_URL}/uploads/${category.image}`}
+                    alt=""
+                  />
+                ) : (
+                  <span className="admin-category__thumbnail admin-category__thumbnail--empty">
+                    {category.name.slice(0, 1)}
+                  </span>
+                )}
                 <div className="admin-category__info">
                   <h3 className="admin-category__name">{category.name}</h3>
                   <p dir="ltr" className="admin-category__slug">
