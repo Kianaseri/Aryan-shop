@@ -85,3 +85,22 @@
     font-size: 15px;
   }
 }
+
+/* Mobile: keep category filters on one horizontally scrollable row. */
+@media (max-width: 767px) {
+  .product-filter-items {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 2px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .product-filter-item {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
