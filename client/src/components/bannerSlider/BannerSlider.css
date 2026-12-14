@@ -1,0 +1,115 @@
+.banner-slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  isolation: isolate;
+}
+
+.banner-slider__track {
+  position: relative;
+  width: 100%;
+}
+
+.banner-slider__slide {
+  display: none;
+  width: 100%;
+}
+
+.banner-slider__slide.is-active {
+  display: block;
+  animation: banner-slider-fade 0.45s ease;
+}
+
+.banner-slider__slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.banner-slider__arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 42%);
+  color: #fff;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.banner-slider__arrow:hover {
+  background: rgb(0 0 0 / 70%);
+}
+
+.banner-slider__arrow--previous {
+  right: 16px;
+}
+
+.banner-slider__arrow--next {
+  left: 16px;
+}
+
+.banner-slider__dots {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 14px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.banner-slider__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 35%);
+  cursor: pointer;
+}
+
+.banner-slider__dot.is-active {
+  background: #fff;
+  transform: scale(1.2);
+}
+
+.banner-slider__arrow:focus-visible,
+.banner-slider__dot:focus-visible {
+  outline: 3px solid var(--color-text-on-bg);
+  outline-offset: 3px;
+}
+
+@keyframes banner-slider-fade {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .banner-slider__arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .banner-slider__arrow--previous { right: 9px; }
+  .banner-slider__arrow--next { left: 9px; }
+  .banner-slider__dots { bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-slider__slide.is-active { animation: none; }
+}

@@ -100,3 +100,11 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   INDEX idx_login_ip_time (ip, attempted_at),
   INDEX idx_login_identifier_time (identifier, attempted_at)
 ) ENGINE=InnoDB;
+-- Homepage banners
+CREATE TABLE IF NOT EXISTS banners (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  image VARCHAR(255) NOT NULL,
+  sort_order TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_banners_sort_order (sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

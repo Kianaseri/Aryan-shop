@@ -16,6 +16,9 @@ function AdminLayout() {
         <NavLink to="/admin/categories" className="admin__link">
           دسته‌بندی‌ها
         </NavLink>
+        <NavLink to="/admin/banners" className="admin__link">
+          بنرهای صفحه اصلی
+        </NavLink>
       </nav>
 
       <Outlet />

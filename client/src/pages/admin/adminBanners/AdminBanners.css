@@ -1,0 +1,140 @@
+.admin-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.admin-banners__intro,
+.admin-banner__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-banners__heading {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.admin-banners__intro p,
+.admin-banners__empty {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.admin-banners__count {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-banners__upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 120px;
+  padding: 20px;
+  border: 2px dashed currentColor;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text-on-surface);
+  cursor: pointer;
+  text-align: center;
+}
+
+.admin-banners__upload span {
+  font-weight: 800;
+}
+
+.admin-banners__upload small {
+  opacity: 0.75;
+}
+
+.admin-banners__upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.admin-banners__upload:focus-within {
+  outline: 3px solid var(--color-text-on-bg);
+  outline-offset: 3px;
+}
+
+.admin-banners__upload.is-disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.admin-banners__message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-on-surface);
+  line-height: 1.8;
+}
+
+.admin-banners__message--error {
+  color: var(--color-error);
+}
+
+.admin-banners__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.admin-banner {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text-on-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-banner img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  background: #eee;
+}
+
+.admin-banner__footer {
+  padding: 12px 14px;
+  font-weight: 700;
+}
+
+.admin-banner__footer button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--color-error);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-error);
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-banner__footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (min-width: 700px) {
+  .admin-banners__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

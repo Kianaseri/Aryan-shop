@@ -21,6 +21,7 @@ import AdminOrderDetail from "./pages/admin/adminOrderDetail/AdminOrderDetail";
 import AdminProducts from "./pages/admin/adminProducts/AdminProducts";
 import AdminProductForm from "./pages/admin/adminProductForm/AdminProductForm";
 import AdminCategories from "./pages/admin/adminCategories/AdminCategories";
+import AdminBanners from "./pages/admin/adminBanners/AdminBanners";
 import ProtectedRoute from "./components/protectedRoute/ProtectedRoute";
 import AdminRoute from "./components/adminRoute/AdminRoute";
 import NotFound from "./pages/notFound/NotFound";
@@ -57,6 +58,7 @@ function App() {
             <Route path="products/new" element={<AdminProductForm />} />
             <Route path="products/:id" element={<AdminProductForm />} />
             <Route path="categories" element={<AdminCategories />} />
+            <Route path="banners" element={<AdminBanners />} />
           </Route>
         </Route>
       </Route>
