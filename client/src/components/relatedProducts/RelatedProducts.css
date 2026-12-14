@@ -1,0 +1,133 @@
+.related-products {
+  max-width: 1200px;
+  margin: 28px auto 40px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.related-products__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.related-products__header h2 {
+  margin: 0;
+  color: var(--color-text-on-bg);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.related-products__slider {
+  position: relative;
+}
+
+.related-products__controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.related-products__arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-on-surface);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 14%);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.related-products__arrow:hover {
+  background: var(--color-bg);
+  transform: scale(1.06);
+}
+
+.related-products__arrow:focus-visible {
+  outline: 3px solid var(--color-text-on-bg);
+  outline-offset: 3px;
+}
+
+.related-products__viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border, #ccc) transparent;
+  overscroll-behavior-inline: contain;
+}
+
+.related-products__list {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 4px 2px 14px;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+.related-products__item {
+  display: flex;
+  flex: 0 0 210px;
+  width: 210px;
+  min-width: 0;
+}
+
+.related-products__item .product-card__link,
+.related-products__item .product-card {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .related-products {
+    margin-top: 24px;
+    padding-inline: 12px;
+  }
+
+  .related-products__header h2 {
+    font-size: 28px;
+  }
+
+  .related-products__arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .related-products__item {
+    flex-basis: 160px;
+    width: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .related-products__viewport {
+    scroll-behavior: auto;
+  }
+
+  .related-products__arrow {
+    transition: none;
+  }
+
+  .related-products__arrow:hover {
+    transform: none;
+  }
+}

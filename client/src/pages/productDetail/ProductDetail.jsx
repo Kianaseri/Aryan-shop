@@ -3,6 +3,7 @@ import "./ProductDetail.css";
 import { API_URL } from "../../config/constants";
 import { useEffect, useState } from "react";
 import ProductInfo from "../../components/productInfo/ProductInfo";
+import RelatedProducts from "../../components/relatedProducts/RelatedProducts";
 
 function ProductDetail() {
   const { slug } = useParams();
@@ -51,7 +52,13 @@ function ProductDetail() {
       ) : error ? (
         <p>{error}</p>
       ) : (
-        <ProductInfo product={productDetail} />
+        <>
+          <ProductInfo product={productDetail} />
+          <RelatedProducts
+            category={productDetail.category_slug}
+            currentProductId={productDetail.id}
+          />
+        </>
       )}
     </div>
   );

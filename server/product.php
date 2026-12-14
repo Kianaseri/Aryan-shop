@@ -14,9 +14,11 @@ if ($slug === '') {
 }
 
 $stmt = $pdo->prepare(
-    'SELECT id, category_id, name, slug, description, price, image, created_at
-     FROM products
-     WHERE slug = :slug AND is_active = 1'
+    'SELECT p.id, p.category_id, c.slug AS category_slug, p.name, p.slug,
+            p.description, p.price, p.image, p.created_at
+     FROM products p
+     JOIN categories c ON c.id = p.category_id
+     WHERE p.slug = :slug AND p.is_active = 1'
 );
 $stmt->execute(['slug' => $slug]);
 $product = $stmt->fetch();
