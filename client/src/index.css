@@ -5,11 +5,12 @@
   /* Base colors */
   --color-bg: #3b5b1a;
   --color-surface: #e2e6b1;
-  --color-text-on-bg: #f5f2e3;
+  --color-text-on-bg: #f5e3e3;
   --color-text-on-surface: #214001;
   --color-text-strong: #0d0d0d;
   --color-border: #e5e7eb;
   --color-error: #9b1c1c;
+  --color-text-admin-management: #575353;
 
   /* Accent colors (buttons, highlights, active states) */
   --color-accent: #106604;
@@ -25,6 +26,13 @@
   --shadow-md:
     rgba(33, 64, 1, 0.18) 0px 3px 6px, rgba(33, 64, 1, 0.15) 0px 10px 18px -3px,
     rgba(33, 64, 1, 0.08) 0px -3px 0px inset;
+    
+  /* Footer colors  */
+  --footer-bg: #D8DCCB;
+  --footer-heading: #3B5B1A;
+  --footer-text: #65594B;
+  --footer-hover: #84945F;
+  --footer-border: #CFC3B1;
 }
 
 body {
