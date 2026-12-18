@@ -1,0 +1,129 @@
+.jalali-picker {
+  position: relative;
+  display: flex;
+  flex: 1 1 170px;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.jalali-picker__label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.jalali-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d9d2ca;
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-on-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+.jalali-picker__calendar {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 6px);
+  left: 50%;
+  right: auto;
+  width: min(270px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  padding: 12px;
+  transform: translateX(-50%);
+  border: 1px solid #ded7cf;
+  border-radius: 12px;
+  background: #f7f5ed;
+  color: #214001;
+  box-shadow: 0 12px 32px #0002;
+}
+
+.jalali-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #214001;
+}
+
+.jalali-picker__header strong {
+  font-size: 13px;
+  text-align: center;
+}
+
+.jalali-picker__header button,
+.jalali-picker__grid button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #214001;
+  font: inherit;
+  cursor: pointer;
+}
+
+.jalali-picker__header button {
+  flex: 0 0 32px;
+  height: 32px;
+  font-size: 23px;
+}
+
+.jalali-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+
+.jalali-picker__weekday {
+  padding: 7px 0;
+  color: #59634b;
+  font-size: 12px;
+}
+
+.jalali-picker__grid button {
+  min-height: 32px;
+  font-size: 13px;
+}
+
+.jalali-picker__grid button:hover:not(:disabled),
+.jalali-picker__grid button.is-selected {
+  background: #dce6b5;
+  color: #214001;
+  font-weight: 800;
+}
+
+.jalali-picker__grid button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.jalali-picker__close {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 10px;
+  border: 1px solid #c8d0ad;
+  border-radius: 7px;
+  background: #e7ebd4;
+  color: #214001;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .jalali-picker__calendar {
+    width: min(270px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+}
