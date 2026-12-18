@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS product_variants (
   size VARCHAR(20) NOT NULL,
   color_name VARCHAR(50) NOT NULL,
   color_hex CHAR(7) NOT NULL,
+  image VARCHAR(255) NULL,
   stock INT UNSIGNED NOT NULL DEFAULT 0,
   UNIQUE KEY uq_product_variant (product_id, size, color_name),
   FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE

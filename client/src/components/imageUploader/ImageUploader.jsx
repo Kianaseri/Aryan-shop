@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { API_URL } from "../../config/constants";
 import { apiRequest } from "../../utils/apiRequest";
 import "./ImageUploader.css";
@@ -6,7 +6,9 @@ import "./ImageUploader.css";
 const MAX_SIZE = 8 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-function ImageUploader({ value, onChange, error }) {
+function ImageUploader({ value, onChange, error, label = "تصویر محصول" }) {
+  const generatedId = useId();
+  const inputId = `image-upload-${generatedId}`;
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState(null);
 
@@ -65,8 +67,8 @@ function ImageUploader({ value, onChange, error }) {
 
   return (
     <div className="image-uploader">
-      <label htmlFor="product-image" className="image-uploader__label">
-        تصویر محصول
+      <label htmlFor={inputId} className="image-uploader__label">
+        {label}
       </label>
 
       {value && (
@@ -87,20 +89,20 @@ function ImageUploader({ value, onChange, error }) {
       )}
 
       <input
-        id="product-image"
+        id={inputId}
         type="file"
         accept="image/jpeg,image/png,image/webp"
         className="image-uploader__input"
         onChange={handleFileChange}
         disabled={uploading}
-        aria-describedby={message ? "product-image-error" : undefined}
+        aria-describedby={message ? `${inputId}-error` : undefined}
       />
 
       {uploading && <p className="image-uploader__status">در حال آپلود...</p>}
 
       {message && (
         <p
-          id="product-image-error"
+          id={`${inputId}-error`}
           className="image-uploader__error"
           role="alert"
         >

@@ -8,6 +8,9 @@ import { formatPrice } from "../../utils/formatPrice";
 function ProductInfo({ product }) {
   const selection = useVariantSelection(product.variants);
   const { selectedVariant } = selection;
+  const selectedColorImage = product.variants.find(
+    (variant) => variant.color_name === selection.color && variant.image,
+  )?.image;
 
   let stockText = null;
   if (selectedVariant) {
@@ -24,7 +27,7 @@ function ProductInfo({ product }) {
 
   return (
     <article className="product-info">
-      <ProductImage product={product} />
+      <ProductImage product={product} image={selectedVariant?.image || selectedColorImage || product.image} />
       <div className="info-container">
         <h1 className="product-name__info">{product.name}</h1>
         <p className="product-price__info">{formatPrice(product.price)}</p>

@@ -25,7 +25,7 @@ if (!$product) {
 }
 
 $variantStmt = $pdo->prepare(
-    'SELECT id, size, color_name, color_hex, stock
+    'SELECT id, size, color_name, color_hex, image, stock
      FROM product_variants
      WHERE product_id = :product_id
      ORDER BY id'

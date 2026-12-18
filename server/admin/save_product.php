@@ -70,6 +70,11 @@ if (count($rawVariants) < 1 || count($rawVariants) > MAX_VARIANTS) {
         $colorName = trim((string) ($raw['color_name'] ?? ''));
         $colorHex = strtolower(trim((string) ($raw['color_hex'] ?? '')));
         $stockRaw = normalize_digits(trim((string) ($raw['stock'] ?? '')));
+        $variantImage = trim((string) ($raw['image'] ?? ''));
+        if ($variantImage !== '' && (!preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$/D', $variantImage) || str_contains($variantImage, '..') || !is_file(UPLOAD_DIR . '/' . $variantImage))) {
+            $errors['variants'] = "ردیف {$row}: تصویر رنگ معتبر نیست";
+            break;
+        }
 
         if (mb_strlen($size) < 1 || mb_strlen($size) > 20) {
             $errors['variants'] = "ردیف {$row}: سایز معتبر نیست";
@@ -103,6 +108,7 @@ if (count($rawVariants) < 1 || count($rawVariants) > MAX_VARIANTS) {
             'size' => $size,
             'color_name' => $colorName,
             'color_hex' => $colorHex,
+            'image' => $variantImage !== '' ? $variantImage : null,
             'stock' => (int) $stockRaw,
         ];
     }
@@ -176,14 +182,14 @@ try {
     $updateVariantStmt = $pdo->prepare(
         'UPDATE product_variants
          SET size = :size, color_name = :color_name,
-             color_hex = :color_hex, stock = :stock
+             color_hex = :color_hex, image = :image, stock = :stock
          WHERE id = :id AND product_id = :product_id'
     );
     $insertVariantStmt = $pdo->prepare(
         'INSERT INTO product_variants
-            (product_id, size, color_name, color_hex, stock)
+            (product_id, size, color_name, color_hex, image, stock)
          VALUES
-            (:product_id, :size, :color_name, :color_hex, :stock)'
+            (:product_id, :size, :color_name, :color_hex, :image, :stock)'
     );
 
     foreach ($variants as $variant) {
@@ -191,6 +197,7 @@ try {
             'size' => $variant['size'],
             'color_name' => $variant['color_name'],
             'color_hex' => $variant['color_hex'],
+            'image' => $variant['image'],
             'stock' => $variant['stock'],
         ];
 

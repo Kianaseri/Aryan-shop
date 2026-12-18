@@ -1,13 +1,36 @@
 import { createVariantRow } from "../../utils/variantRow";
+import ImageUploader from "../imageUploader/ImageUploader";
 import "./VariantsEditor.css";
 
 function VariantsEditor({ variants, onChange, error }) {
   function updateRow(uid, field, value) {
-    onChange(
-      variants.map((variant) =>
-        variant.uid === uid ? { ...variant, [field]: value } : variant,
-      ),
-    );
+    const current = variants.find((variant) => variant.uid === uid);
+    if (!current) return;
+
+    if (field === "image") {
+      onChange(variants.map((variant) =>
+        variant.color_name === current.color_name
+          ? { ...variant, image: value }
+          : variant,
+      ));
+      return;
+    }
+
+    if (field === "color_name") {
+      const existingColorImage = variants.find(
+        (variant) => variant.uid !== uid && variant.color_name === value,
+      )?.image || "";
+      onChange(variants.map((variant) =>
+        variant.uid === uid
+          ? { ...variant, color_name: value, image: existingColorImage }
+          : variant,
+      ));
+      return;
+    }
+
+    onChange(variants.map((variant) =>
+      variant.uid === uid ? { ...variant, [field]: value } : variant,
+    ));
   }
 
   function removeRow(uid) {
@@ -80,6 +103,14 @@ function VariantsEditor({ variants, onChange, error }) {
                   aria-label={`موجودی ردیف ${row}`}
                 />
               </label>
+
+              <div className="variants-editor__image">
+                <ImageUploader
+                  value={variant.image || ""}
+                  label="تصویر این رنگ"
+                  onChange={(filename) => updateRow(variant.uid, "image", filename)}
+                />
+              </div>
 
               <button
                 type="button"
