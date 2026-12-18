@@ -22,6 +22,10 @@ import AdminProducts from "./pages/admin/adminProducts/AdminProducts";
 import AdminProductForm from "./pages/admin/adminProductForm/AdminProductForm";
 import AdminCategories from "./pages/admin/adminCategories/AdminCategories";
 import AdminBanners from "./pages/admin/adminBanners/AdminBanners";
+import AdminDashboard from "./pages/admin/adminDashboard/AdminDashboard";
+import AdminInventory from "./pages/admin/adminInventory/AdminInventory";
+import AdminCustomers from "./pages/admin/adminCustomers/AdminCustomers";
+import AdminReports from "./pages/admin/adminReports/AdminReports";
 import ProtectedRoute from "./components/protectedRoute/ProtectedRoute";
 import AdminRoute from "./components/adminRoute/AdminRoute";
 import NotFound from "./pages/notFound/NotFound";
@@ -51,7 +55,7 @@ function App() {
         </Route>
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Navigate to="orders" replace />} />
+            <Route index element={<AdminDashboard />} />
             <Route path="orders" element={<AdminOrders />} />
             <Route path="orders/:code" element={<AdminOrderDetail />} />
             <Route path="products" element={<AdminProducts />} />
@@ -59,6 +63,9 @@ function App() {
             <Route path="products/:id" element={<AdminProductForm />} />
             <Route path="categories" element={<AdminCategories />} />
             <Route path="banners" element={<AdminBanners />} />
+            <Route path="inventory" element={<AdminInventory />} />
+            <Route path="customers" element={<AdminCustomers />} />
+            <Route path="reports" element={<AdminReports />} />
           </Route>
         </Route>
       </Route>
